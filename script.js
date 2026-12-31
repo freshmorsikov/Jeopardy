@@ -1,3 +1,35 @@
+// Place warm bulbs along each draped wire.
+const bulbLayer = document.querySelector('.bulbs');
+const haloLayer = document.querySelector('.bulb-halos');
+const svgNamespace = 'http://www.w3.org/2000/svg';
+document.querySelectorAll('.light-wire path').forEach((strand, strandIndex) => {
+  const length = strand.getTotalLength();
+  const bulbCount = 24;
+  for (let i = 0; i < bulbCount; i++) {
+    const point = strand.getPointAtLength(length * (i + 0.5) / bulbCount);
+    const halo = document.createElementNS(svgNamespace, 'ellipse');
+    const bulb = document.createElementNS(svgNamespace, 'ellipse');
+    [halo, bulb].forEach(circle => {
+      circle.setAttribute('cx', point.x);
+      circle.setAttribute('cy', point.y + 4);
+    });
+    halo.setAttribute('ry', '15');
+    bulb.setAttribute('ry', '6');
+    haloLayer.append(halo);
+    bulbLayer.append(bulb);
+  }
+});
+// The wire stretches to fit the viewport; compensate so each bulb stays round.
+function sizeRoundBulbs() {
+  const bounds = document.querySelector('.light-string').getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+  const correction = (bounds.height / 210) / (bounds.width / 1440);
+  haloLayer.querySelectorAll('ellipse').forEach(halo => halo.setAttribute('rx', 15 * correction));
+  bulbLayer.querySelectorAll('ellipse').forEach(bulb => bulb.setAttribute('rx', 6 * correction));
+}
+sizeRoundBulbs();
+window.addEventListener('resize', sizeRoundBulbs);
+
 // Decorative flakes are distributed across the screen with varied speeds.
 const snowfall = document.querySelector('.snowfall');
 for (let i = 0; i < 30; i++) {

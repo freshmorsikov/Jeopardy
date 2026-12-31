@@ -9,6 +9,26 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="winter-decor" aria-hidden="true">
+    <svg class="light-string" viewBox="0 0 1440 210" preserveAspectRatio="none">
+      <defs>
+        <filter id="bulb-glow" x="-300%" y="-300%" width="700%" height="700%">
+          <feGaussianBlur stdDeviation="8"/>
+        </filter>
+      </defs>
+      <g class="light-wire">
+        <path id="strand-one" d="M-30 0 Q720 220 1470 55"/>
+        <path id="strand-two" d="M-30 55 Q720 220 1470 0"/>
+      </g>
+      <g class="bulb-halos"></g>
+      <g class="bulbs"></g>
+    </svg>
+    <svg class="pine pine-left" viewBox="0 0 220 650" preserveAspectRatio="xMinYMin meet">
+      <defs><g id="sprig"><path class="pine-stem" d="M0 0 Q75 25 185 5"/><path class="pine-needles" d="M18 5 l-8 -35 M26 8 l4 -42 M36 10 l12 -43 M48 12 l22 -40 M60 14 l29 -36 M72 15 l35 -31 M85 15 l39 -27 M98 15 l43 -23 M112 14 l44 -19 M126 12 l42 -15 M19 6 l-4 35 M31 9 l5 40 M43 11 l15 40 M55 13 l25 38 M68 15 l33 34 M81 15 l39 30 M95 15 l44 26 M110 14 l46 21 M125 12 l44 17"/></g></defs>
+      <g><use href="#sprig" transform="translate(-25 70) rotate(25) scale(1.05)"/><use href="#sprig" transform="translate(-30 175) rotate(10) scale(.9)"/><use href="#sprig" transform="translate(-25 285) rotate(23) scale(1.1)"/><use href="#sprig" transform="translate(-35 410) rotate(5) scale(.85)"/><use href="#sprig" transform="translate(-30 510) rotate(20) scale(1)"/></g>
+    </svg>
+    <svg class="pine pine-right" viewBox="0 0 220 650" preserveAspectRatio="xMinYMin meet"><g><use href="#sprig" transform="translate(-25 70) rotate(25) scale(1.05)"/><use href="#sprig" transform="translate(-30 175) rotate(10) scale(.9)"/><use href="#sprig" transform="translate(-25 285) rotate(23) scale(1.1)"/><use href="#sprig" transform="translate(-35 410) rotate(5) scale(.85)"/><use href="#sprig" transform="translate(-30 510) rotate(20) scale(1)"/></g></svg>
+  </div>
   <div class="snowfall" aria-hidden="true"></div>
   <main class="app">
 
