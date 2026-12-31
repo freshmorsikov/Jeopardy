@@ -1,3 +1,18 @@
+// Decorative flakes are distributed across the screen with varied speeds.
+const snowfall = document.querySelector('.snowfall');
+for (let i = 0; i < 30; i++) {
+  const flake = document.createElement('span');
+  flake.className = 'snowflake';
+  flake.textContent = '❄';
+  flake.style.setProperty('--left', `${(i * 37 + 3) % 100}%`);
+  flake.style.setProperty('--size', `${8 + (i % 3) * 2}px`);
+  flake.style.setProperty('--opacity', `${0.3 + (i % 4) * 0.1}`);
+  flake.style.setProperty('--duration', `${12 + (i * 7) % 12}s`);
+  flake.style.setProperty('--delay', `${-((i * 11) % 24)}s`);
+  flake.style.setProperty('--drift', `${(i % 2 ? 1 : -1) * (15 + (i * 13) % 40)}px`);
+  snowfall.append(flake);
+}
+
 // Чтобы изменить игру, отредактируйте темы и вопросы в этом списке.
 // Для вопроса с картинкой добавьте image: 'путь/к/файлу.jpg' и imageAlt.
 const categories = [
